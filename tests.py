@@ -15,14 +15,25 @@ class TestBooksCollector:
         'book_name, expected_count',
         [
             ('', 0),
-            ('Гордость и предубеждение' * 2, 0),
+            ('Г', 1),
             ('Нормальное название', 1),
+            ('x' * 39, 1),
+            ('x' * 40, 1),
+            ('x' * 41, 0),
+            (' ' * 5, 0),
+            ('Гордость и предубеждение' * 2, 0)
         ],
     )
     def test_add_new_book_validation(self, book_name, expected_count):
         collector = BooksCollector()
         collector.add_new_book(book_name)
         assert len(collector.get_books_genre()) == expected_count
+
+    def test_add_new_book_does_not_add_duplicate(self):
+        collector = BooksCollector()
+        collector.add_new_book('Гордость и предубеждение и зомби')
+        collector.add_new_book('Гордость и предубеждение и зомби')
+        assert len(collector.get_books_genre()) == 1    
 
     def test_set_book_genre_set_genre_for_book(self):
         collector = BooksCollector()
